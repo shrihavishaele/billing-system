@@ -1,0 +1,1 @@
+Local Postgres configuration is stored in .env (do not record passwords in notes.txt).

@@ -1,0 +1,25 @@
+services:
+  api:
+    build:
+      context: .
+    container_name: billing_api
+    env_file:
+      - .env.supabase
+    environment:
+      # Use production settings inside the container (no implicit .env loading in-app).
+      ENV: production
+      # IMPORTANT: DATABASE_URL must point to Supabase Postgres (set in .env)
+      # IMPORTANT: AUTH_MODE=supabase and SUPABASE_URL must be set (in .env)
+      REPORTS_DIR: /app/reports
+    ports:
+      - "8001:8000"
+    volumes:
+      - billing_reports:/app/reports
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  billing_reports:

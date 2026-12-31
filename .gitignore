@@ -1,0 +1,69 @@
+# ==============================
+# Secrets / environment
+# ==============================
+.env
+.env.*
+!.env.example
+!.env.supabase.example
+
+# Vite/React local env
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+.venv/
+venv/
+ENV/
+
+# ==============================
+# Node / frontend
+# ==============================
+node_modules/
+frontend/node_modules/
+
+dist/
+build/
+frontend/dist/
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ==============================
+# OS / editor
+# ==============================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# ==============================
+# Project runtime outputs
+# ==============================
+reports/
+app/reports/
+
+# Local DB / docker volumes (if any files appear)
+*.sqlite
+*.db
+passwords.txt

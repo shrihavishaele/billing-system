@@ -1,0 +1,4 @@
+Alembic migrations live in this directory.
+
+- env.py loads DATABASE_URL from app.core.config.get_settings()
+- target_metadata points at app.db.base.Base.metadata
