@@ -1,0 +1,34 @@
+# Secrets & local env files (never upload on vercel deploy)
+.env
+.env.*
+!.env.example
+!.env.supabase.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+passwords.txt
+notes.txt
+*.pem
+*.key
+
+# Local caches, venvs, outputs
+__pycache__/
+*.pyc
+venv/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+reports/
+frontend/node_modules/
+frontend/dist/
+
+# Non-runtime files
+.git/
+tests/
+sql/
+*.xls
+*.xlsx
+*.sqlite
+*.db
+*.log

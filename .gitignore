@@ -67,3 +67,6 @@ app/reports/
 *.sqlite
 *.db
 passwords.txt
+.vercel
+frontend/.vercel
+.env*

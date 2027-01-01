@@ -1,4 +1,5 @@
 import logging
+import os
 
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
@@ -108,9 +109,11 @@ def _startup_validate_or_die() -> None:
 @app.on_event("startup")
 
 def _startup() -> None:
-	_startup_validate_or_die()
-	_startup_bootstrap_admin_user()
-	if settings.DAILY_SALES_REPORT_ENABLED:
+	is_vercel = bool(os.getenv("VERCEL"))
+	if not is_vercel:
+		_startup_validate_or_die()
+		_startup_bootstrap_admin_user()
+	if settings.DAILY_SALES_REPORT_ENABLED and not is_vercel:
 		runner = build_daily_sales_report_runner(settings)
 		app.state.daily_sales_report_runner = runner
 		runner.start()
